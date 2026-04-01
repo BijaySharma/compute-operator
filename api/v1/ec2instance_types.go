@@ -25,10 +25,14 @@ import (
 
 // Ec2InstanceSpec defines the desired state of Ec2Instance
 type Ec2InstanceSpec struct {
-	AmiID  string  `json:"amiID"`
-	SshKey string  `json:"sshKey"`
-	Type   string  `json:"type"`
-	Foo    *string `json:"foo,omitempty"`
+	AmiID             string            `json:"amiID"`
+	SshKey            string            `json:"sshKey"`
+	Type              string            `json:"type"`
+	Subnet            string            `json:"subnet"`
+	Tags              map[string]string `json:"tags,omitempty"`
+	Storage           StorageConfig     `json:"storage,omitempty"`
+	AdditionalStorage []StorageConfig   `json:"additionalStorage,omitempty"`
+	Foo               *string           `json:"foo,omitempty"`
 	// INSERT ADDITIONAL SPEC FIELDS - desired state of cluster
 	// Important: Run "make" to regenerate code after modifying this file
 	// The following markers will use OpenAPI v3 schema to validate the value
@@ -36,6 +40,11 @@ type Ec2InstanceSpec struct {
 
 	// foo is an example field of Ec2Instance. Edit ec2instance_types.go to remove/update
 	// +optional
+}
+
+type StorageConfig struct {
+	Size int    `json:"size"`
+	Type string `json:"type"`
 }
 
 // Ec2InstanceStatus defines the observed state of Ec2Instance.
