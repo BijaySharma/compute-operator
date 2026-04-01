@@ -1,10 +1,11 @@
-# operators
-// TODO(user): Add simple overview of use/purpose
+# Compute Operator
+A Kubernetes controller that manages Compute resources.
 
 ## Description
-// TODO(user): An in-depth paragraph about your project and overview of use
+This operator allows users to define and manage Compute resources in their Kubernetes cluster. It provides a way to automate the lifecycle of Compute resources, including creation, updates, and deletion. The operator watches for changes to Compute resources and takes appropriate actions to ensure that the desired state is maintained.
 
 ## Getting Started
+To get started with this operator, you can follow the instructions below to deploy it on your Kubernetes cluster.
 
 ### Prerequisites
 - go version v1.24.6+
@@ -133,3 +134,5 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 
+## Authors
+- Bijay Sharma
